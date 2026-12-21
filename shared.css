@@ -135,3 +135,29 @@ a { color: inherit; text-decoration: none; }
   .footer-top { grid-template-columns:1fr;gap:var(--space-lg); }
   .page-hero { height:52vh;min-height:360px; }
 }
+
+/* En-tete sur telephone. Le logo passait sur quatre lignes et sortait de la barre
+   (haut coupe, « SoPi » dessous) parce que les trois commandes de droite gardaient leur
+   largeur de bureau. Ici les commandes se serrent sans descendre sous --touch-min, le
+   logo garde sa place et « Montmartre · SoPi » ne se coupe jamais.
+   Mesures (DM Sans, Playfair Display) : a 375 et 414 px le nom tient sur une ligne,
+   a 320 px il passe sur deux lignes (« Wine & Cheese », « Paris ») et tient dans la barre. */
+@media (max-width:480px) {
+  .site-header { padding:0 var(--space-xs);gap:var(--space-3xs); }
+  .logo { min-width:0;gap:4px; }
+  .logo-sub { white-space:nowrap;letter-spacing:0.08em; }
+  .nav-right { flex-shrink:0;gap:4px; }
+  .lang-toggle { padding:0; }
+  .btn-book-nav { padding:0 var(--space-2xs);font-size:var(--text-xs); }
+  /* La cible reste de 48 px et deborde dans la marge : l'icone s'aligne sur le bord. */
+  .nav-hamburger { margin-right:-8px; }
+}
+@media (max-width:400px) {
+  .logo-main { font-size:var(--text-base); }
+}
+@media (max-width:360px) {
+  .site-header { padding:0 var(--space-2xs); }
+  .logo-sub { letter-spacing:0.04em; }
+  .btn-book-nav { padding:0 10px; }
+  .nav-hamburger { margin-right:-12px; }
+}
