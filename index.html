@@ -204,7 +204,12 @@
   cursor:pointer; transition:all var(--transition);
   min-height:var(--touch-min); font-family:var(--ff-body);
 }
-.btn-tour:hover { background:var(--wine); color:var(--cream); }
+.btn-tour:hover, .tour-card:hover .btn-tour { background:var(--wine); color:var(--cream); }
+/* Toute la carte mene ou mene son bouton : le ::after du bouton couvre la
+   carte. Le bouton reste le seul lien, donc un seul arret au clavier. */
+.tour-card { position:relative; }
+.btn-tour::after { content:''; position:absolute; inset:0; z-index:3; border-radius:inherit; }
+.tour-card:has(.btn-tour:focus-visible) { outline:3px solid var(--gold); outline-offset:3px; }
 .tour-card.featured .btn-tour { background:var(--gold); color:var(--dark-wine); border-color:var(--gold); }
 .tour-card.featured .btn-tour:hover { background:var(--gold-hover); border-color:var(--gold-hover); }
 .tour-card.featured { border:2px solid var(--gold); }
