@@ -132,6 +132,12 @@ a { color: inherit; text-decoration: none; }
 @media (max-width:768px) {
   .main-nav { display:none; }
   .nav-hamburger { display:flex; }
+  /* Menu deplie sous la barre. nav.js pose .menu-open, et .solid pour les couleurs. */
+  .site-header.menu-open .main-nav { display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 64px);overflow-y:auto;padding:var(--space-3xs) var(--space-xs) var(--space-xs);background:var(--cream);border-top:1px solid rgba(var(--wine-rgb),0.10);box-shadow:var(--shadow-hover); }
+  .site-header.menu-open .nav-link { font-size:var(--text-base); }
+  .menu-open .nav-hamburger span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .menu-open .nav-hamburger span:nth-child(2) { opacity:0; }
+  .menu-open .nav-hamburger span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
   .footer-top { grid-template-columns:1fr;gap:var(--space-lg); }
   .page-hero { height:52vh;min-height:360px; }
 }
