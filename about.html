@@ -97,7 +97,7 @@ plausible.init()
 
 <header class="site-header solid" role="banner" id="site-header">
   <a href="/" class="logo" aria-label="Wine & Cheese Paris, Home"><span class="logo-main">Wine & Cheese Paris</span><span class="logo-sub">Montmartre · SoPi</span></a>
-  <nav class="main-nav" aria-label="Main navigation">
+  <nav class="main-nav" id="main-nav" aria-label="Main navigation">
     <a href="/#tours" class="nav-link">Tastings</a>
     <a href="about.html" class="nav-link active">About</a>
     <a href="/#reviews" class="nav-link">Reviews</a>
@@ -106,7 +106,7 @@ plausible.init()
   <div class="nav-right">
     <button class="lang-toggle" id="langToggle" aria-label="Switch to French">FR</button>
     <button class="btn-book-nav" data-book="choose" data-en="Book Now" data-fr="Réserver">Book Now</button>
-    <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <button class="nav-hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
   </div>
 </header>
 
