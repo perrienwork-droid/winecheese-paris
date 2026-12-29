@@ -323,10 +323,10 @@ plausible.init()
                       <tr data-row="2"><td>2</td><td data-en="&euro;390" data-fr="390 €">&euro;390</td></tr>
                       <tr data-row="4"><td>4</td><td data-en="&euro;580" data-fr="580 €">&euro;580</td></tr>
                       <tr data-row="8"><td>8</td><td data-en="&euro;960" data-fr="960 €">&euro;960</td></tr>
-                      <tr data-row="12"><td>12</td><td data-en="&euro;1,340" data-fr="1 340 €">&euro;1,340</td></tr>
+                      <tr data-row="12"><td>12</td><td data-en="&euro;1,340 before 6pm, &euro;1,660 from 6pm" data-fr="1 340 € avant 18 h, 1 660 € dès 18 h">&euro;1,340 before 6pm, &euro;1,660 from 6pm</td></tr>
                     </tbody>
                   </table>
-                  <p class="price-note" data-en="Every size in between follows the same line. Over twelve, tell me the number and I will price it the same way." data-fr="Toutes les tailles intermédiaires suivent la même droite. Au-delà de douze, dites-moi le nombre et je le chiffre pareil.">Every size in between follows the same line. Over twelve, tell me the number and I will price it the same way.</p>
+                  <p class="price-note" data-en="Every size in between follows the same line. From nine guests we use the larger room, which adds &euro;320 when the tasting starts at 6pm or later. Over twelve, tell me the number and I will price it the same way." data-fr="Toutes les tailles intermédiaires suivent la même droite. À partir de neuf convives, nous utilisons la grande salle, qui ajoute 320 € quand la dégustation commence à 18 h ou après. Au-delà de douze, dites-moi le nombre et je le chiffre pareil.">Every size in between follows the same line. From nine guests we use the larger room, which adds &euro;320 when the tasting starts at 6pm or later. Over twelve, tell me the number and I will price it the same way.</p>
                 </details>
               </div>
 
@@ -599,6 +599,11 @@ function safeTrack(name, props, opts) {
 
 var PRICE_BASE = 200;
 var PRICE_PER_GUEST = 95;
+// Grande salle : supplement des 9 convives, seulement si la degustation commence
+// a 18 h ou apres (Thomas, 29 decembre 2026). Le formulaire ne demande pas
+// l'heure, on affiche donc les deux totaux.
+var LARGE_ROOM_FROM = 9;
+var LARGE_ROOM_EVENING = 320;
 // Plancher d'affichage : le prix public annonce "From €120 / person".
 // Au-delà de 8 convives la grille D1 descend sous 120 € par personne :
 // on affiche alors le total seul, jamais un montant par personne plus bas.
@@ -659,8 +664,8 @@ function renderPrice(size) {
       amountFr(PRICE_BASE) + ' + ' + amountFr(PRICE_PER_GUEST) + ' <span>par convive</span>');
     eachEl.hidden = false;
     setBilingual(eachEl,
-      'Tell me the exact number below and I will do the sum.',
-      'Dites-moi le nombre exact plus bas et je fais l\'addition.');
+      'Plus ' + amountEn(LARGE_ROOM_EVENING) + ' for the larger room from 6pm. Tell me the exact number below and I will do the sum.',
+      'Plus ' + amountFr(LARGE_ROOM_EVENING) + ' de grande salle dès 18 h. Dites-moi le nombre exact plus bas et je fais l\'addition.');
     highlightPriceRow(null);
     return;
   }
@@ -675,7 +680,15 @@ function renderPrice(size) {
     amountEn(total) + ' <span>in total</span>',
     amountFr(total) + ' <span>au total</span>');
 
-  if (each < PER_PERSON_DISPLAY_FLOOR) {
+  if (n >= LARGE_ROOM_FROM) {
+    setBilingual(totalEl,
+      amountEn(total) + ' <span>before 6pm</span>',
+      amountFr(total) + ' <span>avant 18 h</span>');
+    setBilingual(eachEl,
+      amountEn(total + LARGE_ROOM_EVENING) + ' from 6pm, when the larger room adds ' + amountEn(LARGE_ROOM_EVENING) + '.',
+      amountFr(total + LARGE_ROOM_EVENING) + ' dès 18 h, quand la grande salle ajoute ' + amountFr(LARGE_ROOM_EVENING) + '.');
+    eachEl.hidden = false;
+  } else if (each < PER_PERSON_DISPLAY_FLOOR) {
     setBilingual(eachEl, '', '');
     eachEl.hidden = true;
   } else {
@@ -978,14 +991,19 @@ function validateForm() {
       if (size === '13+') {
         setBilingual(document.getElementById('recapSizeLabel'), 'More than twelve', 'Plus de douze');
         setBilingual(document.getElementById('recapPrice'),
-          amountEn(PRICE_BASE) + ' + ' + amountEn(PRICE_PER_GUEST) + ' per guest',
-          amountFr(PRICE_BASE) + ' + ' + amountFr(PRICE_PER_GUEST) + ' par convive');
+          amountEn(PRICE_BASE) + ' + ' + amountEn(PRICE_PER_GUEST) + ' per guest, plus ' + amountEn(LARGE_ROOM_EVENING) + ' from 6pm',
+          amountFr(PRICE_BASE) + ' + ' + amountFr(PRICE_PER_GUEST) + ' par convive, plus ' + amountFr(LARGE_ROOM_EVENING) + ' dès 18 h');
       } else {
         var n = parseInt(size, 10);
         var total = PRICE_BASE + PRICE_PER_GUEST * n;
         setBilingual(document.getElementById('recapSizeLabel'), groupEn(n), groupFr(n));
         setBilingual(document.getElementById('recapPrice'),
-          amountEn(total) + ' in total', amountFr(total) + ' au total');
+          n >= LARGE_ROOM_FROM
+            ? amountEn(total) + ' before 6pm, ' + amountEn(total + LARGE_ROOM_EVENING) + ' from 6pm'
+            : amountEn(total) + ' in total',
+          n >= LARGE_ROOM_FROM
+            ? amountFr(total) + ' avant 18 h, ' + amountFr(total + LARGE_ROOM_EVENING) + ' dès 18 h'
+            : amountFr(total) + ' au total');
       }
       var pair = motifLabel(enquiryType);
       if (pair) setBilingual(document.getElementById('recapType'), pair[0], pair[1]);
