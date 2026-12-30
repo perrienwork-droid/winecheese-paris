@@ -1,4 +1,4 @@
-# Image du site public. PAS ENCORE ACTIVE : voir README.md dans ce dossier.
+# Image du site public. Active en production : voir README.md dans ce dossier.
 # Contexte de construction : la racine du depot.
 FROM nginx:1.31-alpine
 

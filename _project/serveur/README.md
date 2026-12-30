@@ -1,12 +1,12 @@
-# Configuration serveur, préparée, pas encore active
+# Configuration serveur, active
 
-Préparée le 29 décembre 2026. Rien ici n'agit tant que le type de construction n'est pas
-changé dans Dokploy. Ce changement attend le feu vert de Thomas.
+Active en production depuis le 30 décembre 2026, sur feu vert de Thomas. Tout changement
+poussé sur `main` dans ce dossier s'applique au déploiement suivant.
 
 ## Ce que ça règle
 
-Le service est en type « Static » : Dokploy copie tout le dépôt dans une image nginx standard.
-D'où trois défauts constatés en ligne le 29 décembre 2026 :
+Le service était en type « Static » : Dokploy copiait tout le dépôt dans une image nginx
+standard. D'où trois défauts constatés en ligne le 29 décembre 2026 :
 
 | Constat | Après |
 |---|---|
@@ -24,24 +24,29 @@ Depuis la racine du dépôt :
 docker build -t wcp-test -f _project/serveur/Dockerfile . && docker run --rm -p 127.0.0.1:8961:80 wcp-test
 ```
 
-## Activer (feu vert de Thomas requis)
+## Réglages Dokploy
 
-1. Fusionner la branche dans `main`. Le site se redéploie comme avant, toujours en « Static ».
-2. Dans Dokploy, service Frontend, Build Type : noter la valeur actuelle, puis choisir
-   « Dockerfile », Docker File `_project/serveur/Dockerfile`, Docker Context Path `.`.
-   Le port reste 80. Les libellés exacts sont à confirmer à l'écran.
-3. Redéployer, puis contrôler :
+Projet WineCheese, service Frontend, onglet General, Build Type « Dockerfile » :
+
+| Champ | Valeur |
+|---|---|
+| Docker File | `_project/serveur/Dockerfile` |
+| Docker Context Path | `.` (obligatoire, sinon le contexte serait ce dossier) |
+| Docker Build Stage | vide |
+
+Contrôle après un déploiement :
 
 ```bash
 for u in / /contact /contact.html /sitemap.xml /images/hero.jpg /_project/RUNBOOK-CRENEAUX.md /.claude/launch.json; do curl -s -o /dev/null -H 'Accept-Encoding: gzip' -w "%{http_code} %{size_download} $u\n" "https://winecheese.paris$u"; done
 ```
 
-Attendu : 200 partout, sauf 404 pour les deux dernières. Envoyer ensuite un message de test
-par le formulaire de contact (la route de l'API passe par Traefik, pas par ce fichier).
+Attendu : 200 partout, sauf 404 pour les deux dernières. La route `/api/contact` du
+formulaire passe par Traefik, pas par ce fichier.
 
 ## Revenir en arrière
 
-Remettre le Build Type sur « Static » et redéployer.
+Remettre le Build Type sur « Static » (case SPA décochée, Build Path `/`), enregistrer, puis
+Deploy. Les dossiers internes redeviennent alors publics.
 
 ## À savoir
 
