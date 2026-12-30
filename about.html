@@ -14,6 +14,68 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="shared.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": "https://winecheese.paris/about.html#page",
+    "url": "https://winecheese.paris/about.html",
+    "name": "About Thomas, Wine & Cheese Paris",
+    "mainEntity": {
+      "@id": "https://winecheese.paris/#thomas"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://winecheese.paris/#thomas",
+    "name": "Thomas Perrien",
+    "jobTitle": "Wine and cheese tasting host",
+    "knowsLanguage": [
+      "en",
+      "fr"
+    ],
+    "homeLocation": {
+      "@type": "Place",
+      "name": "Pigalle, Paris 9e"
+    },
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "certification",
+      "name": "WSET Certified",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Wine & Spirit Education Trust"
+      }
+    },
+    "image": "https://winecheese.paris/images/ThomasPerrienWineCheese.png",
+    "url": "https://winecheese.paris/about.html",
+    "worksFor": {
+      "@id": "https://winecheese.paris/#organization"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://winecheese.paris/#organization",
+    "name": "Wine & Cheese Paris",
+    "url": "https://winecheese.paris/",
+    "email": "hello@winecheese.paris",
+    "logo": "https://winecheese.paris/apple-touch-icon.png",
+    "image": "https://winecheese.paris/images/hero.jpg",
+    "description": "Private wine and cheese tastings in Montmartre, Paris, hosted in English or French by Thomas Perrien.",
+    "founder": {
+      "@id": "https://winecheese.paris/#thomas"
+    },
+    "areaServed": "Paris, France",
+    "sameAs": [
+      "https://instagram.com/winecheeseparis",
+      "https://maps.google.com/?cid=4170445708388515611"
+    ]
+  }
+]
+</script>
 <style>
 .about-hero-img { background-image:url('images/rue-martyrs.jpg'); background-position:center 40%; }
 
@@ -34,6 +96,7 @@
 .credentials { background:var(--dark-wine); }
 .credentials .section-eyebrow { color:var(--gold); }
 .credentials .section-title { color:var(--cream); }
+.credentials .section-title em { color:var(--gold); }
 .creds-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:var(--space-md); max-width:760px; margin:0 auto; }
 .cred-card { background:rgba(250,246,241,0.06); border:1px solid rgba(250,246,241,0.1); border-radius:var(--radius-lg); padding:var(--space-xl) var(--space-lg); transition:background var(--transition), transform var(--transition); }
 .cred-card:hover { background:rgba(250,246,241,0.1); transform:translateY(-3px); }
@@ -99,10 +162,10 @@ plausible.init()
 <header class="site-header solid" role="banner" id="site-header">
   <a href="/" class="logo" aria-label="Wine & Cheese Paris, Home"><span class="logo-main">Wine & Cheese Paris</span><span class="logo-sub">Montmartre · SoPi</span></a>
   <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-    <a href="/#tours" class="nav-link">Tastings</a>
-    <a href="about.html" class="nav-link active">About</a>
-    <a href="/#reviews" class="nav-link">Reviews</a>
-    <a href="contact.html" class="nav-link">Contact</a>
+    <a href="/#tours" class="nav-link" data-en="Tastings" data-fr="Dégustations">Tastings</a>
+    <a href="about.html" class="nav-link active" data-en="About" data-fr="À propos">About</a>
+    <a href="/#reviews" class="nav-link" data-en="Reviews" data-fr="Avis">Reviews</a>
+    <a href="contact.html" class="nav-link" data-en="Contact" data-fr="Contact">Contact</a>
   </nav>
   <div class="nav-right">
     <button class="lang-toggle" id="langToggle" aria-label="Switch to French">FR</button>
@@ -264,12 +327,12 @@ plausible.init()
 <footer class="site-footer" role="contentinfo">
   <div class="footer-inner">
     <div class="footer-top">
-      <div class="footer-brand"><a href="/" class="logo"><span class="logo-main">Wine &amp; Cheese Paris</span><span class="logo-sub">Montmartre · SoPi</span></a><p class="footer-tagline">Private wine &amp; cheese tastings at the foot of Montmartre.</p><div class="footer-social"><a href="https://instagram.com/winecheeseparis" class="social-link" aria-label="Instagram" rel="noopener noreferrer"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></div></div>
-      <div><p class="footer-col-title">Tastings</p><ul class="footer-links"><li><a href="private-wine-tasting-for-two.html">Private Tasting for Two</a></li><li><a href="contact.html">Private Tastings</a></li></ul></div>
-      <div><p class="footer-col-title">Information</p><ul class="footer-links"><li><a href="about.html">About Thomas</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-brand"><a href="/" class="logo"><span class="logo-main">Wine &amp; Cheese Paris</span><span class="logo-sub">Montmartre · SoPi</span></a><p class="footer-tagline" data-en="Private wine &amp;amp; cheese tastings at the foot of Montmartre." data-fr="Dégustations privées de vins et de fromages au pied de Montmartre.">Private wine &amp; cheese tastings at the foot of Montmartre.</p><div class="footer-social"><a href="https://instagram.com/winecheeseparis" class="social-link" aria-label="Instagram" rel="noopener noreferrer"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></div></div>
+      <div><p class="footer-col-title" data-en="Tastings" data-fr="Dégustations">Tastings</p><ul class="footer-links"><li><a href="private-wine-tasting-for-two.html" data-en="Private Tasting for Two" data-fr="Dégustation privée pour deux">Private Tasting for Two</a></li><li><a href="private-wine-tasting-for-groups.html" data-en="Private Tasting for Groups" data-fr="Dégustation privée de groupe">Private Tasting for Groups</a></li><li><a href="corporate-wine-tasting-paris.html" data-en="Corporate Tastings" data-fr="Dégustations d'entreprise">Corporate Tastings</a></li></ul></div>
+      <div><p class="footer-col-title" data-en="Information" data-fr="Informations">Information</p><ul class="footer-links"><li><a href="about.html" data-en="About Thomas" data-fr="À propos de Thomas">About Thomas</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div><p class="footer-col-title">Contact</p><ul class="footer-links"><li><a href="mailto:hello@winecheese.paris">hello@winecheese.paris</a></li></ul></div>
     </div>
-    <div class="footer-bottom"><p class="footer-copy">&copy; 2026 Wine &amp; Cheese Paris.</p><p class="footer-copy" style="opacity:0.7;">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p><nav class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal-notice.html">Mentions légales</a></nav></div>
+    <div class="footer-bottom"><p class="footer-copy">&copy; 2026 Wine &amp; Cheese Paris.</p><p class="footer-copy" style="opacity:0.7;">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p><nav class="footer-legal"><a href="privacy.html" data-en="Privacy" data-fr="Confidentialité">Privacy</a><a href="terms.html" data-en="Terms" data-fr="CGV">Terms</a><a href="legal-notice.html">Mentions légales</a></nav></div>
   </div>
 </footer>
 

@@ -13,10 +13,104 @@
 <link rel="canonical" href="https://winecheese.paris/">
 <meta property="og:title" content="Wine & Cheese Paris">
 <meta property="og:description" content="Authentic wine & cheese experiences in Montmartre with a certified local guide.">
-<meta property="og:image" content="images/hero.jpg">
+<meta property="og:image" content="https://winecheese.paris/images/hero.jpg">
+<meta property="og:url" content="https://winecheese.paris/">
+<meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="shared.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://winecheese.paris/#organization",
+    "name": "Wine & Cheese Paris",
+    "url": "https://winecheese.paris/",
+    "email": "hello@winecheese.paris",
+    "logo": "https://winecheese.paris/apple-touch-icon.png",
+    "image": "https://winecheese.paris/images/hero.jpg",
+    "description": "Private wine and cheese tastings in Montmartre, Paris, hosted in English or French by Thomas Perrien.",
+    "founder": {
+      "@id": "https://winecheese.paris/#thomas"
+    },
+    "areaServed": "Paris, France",
+    "sameAs": [
+      "https://instagram.com/winecheeseparis",
+      "https://maps.google.com/?cid=4170445708388515611"
+    ],
+    "makesOffer": [
+      {
+        "@type": "Offer",
+        "name": "Private tasting for two",
+        "price": "390",
+        "priceCurrency": "EUR",
+        "url": "https://winecheese.paris/private-wine-tasting-for-two.html",
+        "itemOffered": {
+          "@type": "Service",
+          "@id": "https://winecheese.paris/private-wine-tasting-for-two#service"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Private tasting for groups",
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": "485",
+          "maxPrice": "1660",
+          "priceCurrency": "EUR"
+        },
+        "url": "https://winecheese.paris/private-wine-tasting-for-groups.html",
+        "itemOffered": {
+          "@type": "Service",
+          "@id": "https://winecheese.paris/private-wine-tasting-for-groups#service"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://winecheese.paris/#thomas",
+    "name": "Thomas Perrien",
+    "jobTitle": "Wine and cheese tasting host",
+    "knowsLanguage": [
+      "en",
+      "fr"
+    ],
+    "homeLocation": {
+      "@type": "Place",
+      "name": "Pigalle, Paris 9e"
+    },
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "certification",
+      "name": "WSET Certified",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Wine & Spirit Education Trust"
+      }
+    },
+    "image": "https://winecheese.paris/images/ThomasPerrienWineCheese.png",
+    "url": "https://winecheese.paris/about.html",
+    "worksFor": {
+      "@id": "https://winecheese.paris/#organization"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://winecheese.paris/#website",
+    "name": "Wine & Cheese Paris",
+    "url": "https://winecheese.paris/",
+    "inLanguage": "en",
+    "publisher": {
+      "@id": "https://winecheese.paris/#organization"
+    }
+  }
+]
+</script>
 <style>
 /* ─── HERO ──────────────────────────────────────────────────────── */
 .hero {
@@ -772,8 +866,9 @@ plausible.init()
       <div>
         <p class="footer-col-title" id="footColTours">Tastings</p>
         <ul class="footer-links">
-          <li><a href="private-wine-tasting-for-two.html">Private Tasting for Two</a></li>
-          <li><a href="contact.html" id="footLink3">Private Tastings</a></li>
+          <li><a href="private-wine-tasting-for-two.html" data-en="Private Tasting for Two" data-fr="Dégustation privée pour deux">Private Tasting for Two</a></li>
+          <li><a href="private-wine-tasting-for-groups.html" id="footLink3">Private Tasting for Groups</a></li>
+          <li><a href="corporate-wine-tasting-paris.html" data-en="Corporate Tastings" data-fr="Dégustations d'entreprise">Corporate Tastings</a></li>
         </ul>
       </div>
 
@@ -868,7 +963,7 @@ const translations = {
   newsletterCta: { en: 'Subscribe', fr: 'S\'abonner' },
   footerTagline: { en: 'Private wine & cheese tastings at the foot of Montmartre. Small groups. Big flavours.', fr: 'Dégustations privées de vins et de fromages au pied de Montmartre. Petits groupes. Grandes saveurs.' },
   footColTours: { en: 'Tastings', fr: 'Dégustations' },
-  footLink3: { en: 'Private Tastings', fr: 'Dégustations Privées' },
+  footLink3: { en: 'Private Tasting for Groups', fr: 'Dégustation privée de groupe' },
   footLink4: { en: 'Gift Vouchers', fr: 'Chèques Cadeaux' },
   footColInfo: { en: 'Information', fr: 'Informations' },
   footLink5: { en: 'About Thomas', fr: 'À propos de Thomas' },
