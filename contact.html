@@ -92,6 +92,7 @@
 .size-chip:hover { background:var(--light-gold-hover); border-color:var(--gold); }
 .size-chip:focus-visible { outline:2px solid var(--wine); outline-offset:2px; }
 .size-chip[aria-pressed="true"] { background:var(--wine); border-color:var(--wine); color:var(--cream); font-weight:var(--weight-bold); }
+.venue-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-3xs); }
 .size-grid.has-error { border:2px solid var(--wine); box-shadow:0 0 0 3px rgba(114,47,55,0.08); border-radius:var(--radius-md); padding:6px; margin:-8px; }
 
 /* Le prix. Le tableau est servi dans le HTML et lisible sans JavaScript :
@@ -275,6 +276,17 @@ plausible.init()
                 </div>
               </div>
 
+              <!-- 1 bis. Le lieu. La cave est choisie d'office : ses prix sont affiches.
+                   Rooftop et bateau sont sur devis, le total disparait. -->
+              <div class="form-group">
+                <p class="form-label" id="venueLabel" data-en="Where" data-fr="Où">Where</p>
+                <div class="venue-grid" id="venueGrid" role="group" aria-labelledby="venueLabel">
+                  <button type="button" class="size-chip" id="venue-cellar" data-venue="cellar" aria-pressed="true" data-en="The cellar" data-fr="La cave">The cellar</button>
+                  <button type="button" class="size-chip" id="venue-rooftop" data-venue="rooftop" aria-pressed="false" data-en="A rooftop" data-fr="Un rooftop">A rooftop</button>
+                  <button type="button" class="size-chip" id="venue-boat" data-venue="boat" aria-pressed="false" data-en="A boat" data-fr="Un bateau">A boat</button>
+                </div>
+              </div>
+
               <!-- 2. Le nombre de convives. C'est lui qui fixe le prix, donc il
                    est obligatoire et il est haut. Input cache : les pastilles
                    ecrivent dedans, la cle groupSize part inchangee. -->
@@ -301,6 +313,11 @@ plausible.init()
               <!-- 3. Le prix. Le tableau est dans le HTML servi et le <details>
                    arrive ouvert : sans JavaScript, la grille reste lisible. -->
               <div class="price-out">
+                <div id="priceQuote" hidden>
+                  <p class="price-eyebrow" id="quoteVenue"></p>
+                  <p class="price-total" data-en="On quote" data-fr="Sur devis">On quote</p>
+                  <p class="price-each" data-en="The venue and the price depend on your date and your number. I reply with both." data-fr="Le lieu et le prix dépendent de votre date et de votre nombre. Je vous réponds avec les deux.">The venue and the price depend on your date and your number. I reply with both.</p>
+                </div>
                 <div id="priceEmpty">
                   <p class="price-prompt" id="pricePrompt" hidden data-en="Pick a number and I will show you the price." data-fr="Choisissez un nombre et je vous montre le prix.">Pick a number and I will show you the price.</p>
                   <p class="price-formula" data-en="&euro;200 to reserve the cellar, plus &euro;95 per guest." data-fr="200 € de privatisation, plus 95 € par convive.">&euro;200 to reserve the cellar, plus &euro;95 per guest.</p>
@@ -421,7 +438,7 @@ plausible.init()
     <div class="fade-in" style="margin-bottom:48px;">
       <p class="section-eyebrow" data-en="Private experiences" data-fr="Expériences privées">Private experiences</p>
       <h2 class="section-title" style="text-align:left;margin-bottom:12px;" data-en="What people usually ask for" data-fr="Ce qu'on me demande le plus">What people usually ask for</h2>
-      <p style="font-size:var(--text-base);line-height:var(--leading-loose);color:var(--slate);margin-bottom:28px;" data-en="Three shapes, the same grid. Thomas brings the tasting to you anywhere in Paris: your apartment, a private boat on the Seine, a hotel suite, or your office." data-fr="Trois formes, la même grille. Thomas vous apporte la dégustation partout à Paris : votre appartement, un bateau privatisé sur la Seine, une suite d'hôtel, ou vos bureaux.">Three shapes, the same grid. Thomas brings the tasting to you anywhere in Paris: your apartment, a private boat on the Seine, a hotel suite, or your office.</p>
+      <p style="font-size:var(--text-base);line-height:var(--leading-loose);color:var(--slate);margin-bottom:28px;" data-en="Three shapes, the same grid. Thomas brings the tasting to you anywhere in Paris: your apartment, a hotel suite, or your office. A rooftop or a private boat on the Seine is arranged on request, with its own quote." data-fr="Trois formes, la même grille. Thomas vous apporte la dégustation partout à Paris : votre appartement, une suite d'hôtel, ou vos bureaux. Un rooftop ou un bateau privatisé sur la Seine s'organise sur demande, avec son propre devis.">Three shapes, the same grid. Thomas brings the tasting to you anywhere in Paris: your apartment, a hotel suite, or your office. A rooftop or a private boat on the Seine is arranged on request, with its own quote.</p>
       <div class="private-offers">
         <article class="offer-alt">
           <div class="offer-photo"><img src="images/verres-toit-montmartre.webp" alt="Hands raising glasses of white and rosé wine above a cheese board on a rooftop, Sacré-Cœur in the background" loading="lazy"></div>
@@ -448,7 +465,7 @@ plausible.init()
               <h3 class="offer-title" data-en="Corporate &amp; Team Events" data-fr="Événements Corporate &amp; Team Building">Corporate &amp; Team Events</h3>
               <p class="offer-desc" data-en="A wine &amp; cheese masterclass for your team, in a cave, on a rooftop, or at your office. Thomas facilitates the tasting as a group activity: structured, informative, and genuinely fun. Available weekday evenings (18:30). Pro invoice provided." data-fr="Une masterclass vin &amp; fromage pour votre équipe, dans une cave, sur un rooftop, ou dans vos locaux. Thomas anime la dégustation comme une activité de groupe : structurée, informative, et vraiment fun. Disponible en soirée en semaine.">A wine &amp; cheese masterclass for your team: in a cave, on a rooftop, or at your office. Weekday evenings available. Pro invoice provided.</p>
               <div class="offer-meta">
-                <span class="offer-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg> <span data-en="8–20 guests" data-fr="8–20 personnes">8–20 guests</span></span>
+                <span class="offer-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg> <span data-en="From 3 guests, no maximum" data-fr="Dès 3 personnes, sans maximum">From 3 guests, no maximum</span></span>
                 <span class="offer-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> <span data-en="Tue–Thu evenings" data-fr="Mar–Jeu soirées">Tue–Thu evenings</span></span>
               </div>
             </div>
@@ -515,7 +532,7 @@ plausible.init()
     <div class="faq-list">
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false"><span data-en="How many people can join a private tasting?" data-fr="Combien de personnes pour une dégustation privée ?">How many people can join a private tasting?</span><svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p data-en="From 2 to 12 guests. Every tasting is private: Thomas designs it for your party only, at your pace. Use the form above to tell me your group size and preferred dates." data-fr="De 2 à 12 convives. Chaque dégustation est privée : Thomas la conçoit pour votre groupe seulement, à votre rythme. Utilisez le formulaire ci-dessus pour indiquer la taille du groupe et vos dates.">From 2 to 12 guests. Every tasting is private: Thomas designs it for your party only, at your pace. Use the form above to tell me your group size and preferred dates.</p></div></div>
+        <div class="faq-answer"><div class="faq-answer-inner"><p data-en="From 2 to 12 guests, and company tastings from 3 with no maximum. Every tasting is private: Thomas designs it for your party only, at your pace. Use the form above to tell me your group size and preferred dates." data-fr="De 2 à 12 convives, et dès 3 personnes sans maximum pour les entreprises. Chaque dégustation est privée : Thomas la conçoit pour votre groupe seulement, à votre rythme. Utilisez le formulaire ci-dessus pour indiquer la taille du groupe et vos dates.">From 2 to 12 guests, and company tastings from 3 with no maximum. Every tasting is private: Thomas designs it for your party only, at your pace. Use the form above to tell me your group size and preferred dates.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false"><span data-en="Do you host tastings in French?" data-fr="Proposez-vous des dégustations en français ?">Do you host tastings in French?</span><svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -605,8 +622,7 @@ var PRICE_PER_GUEST = 95;
 // l'heure, on affiche donc les deux totaux.
 var LARGE_ROOM_FROM = 9;
 var LARGE_ROOM_EVENING = 320;
-// Plancher d'affichage : le prix public annonce "From €120 / person".
-// Au-delà de 8 convives la grille D1 descend sous 120 € par personne :
+// Plancher d'affichage du prix par personne. Au-delà de 8 convives la grille D1 descend sous 120 € par personne :
 // on affiche alors le total seul, jamais un montant par personne plus bas.
 var PER_PERSON_DISPLAY_FLOOR = 120;
 
@@ -642,9 +658,34 @@ function highlightPriceRow(n) {
   });
 }
 
+// Rooftop et bateau : aucun prix standard (Thomas, 30 decembre 2026).
+var VENUES = {
+  rooftop: ['A rooftop', 'Un rooftop'],
+  boat:    ['A boat', 'Un bateau']
+};
+var venue = 'cellar';
+
+function selectVenue(value, fromUser) {
+  venue = VENUES[value] ? value : 'cellar';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-venue]'), function (chip) {
+    chip.setAttribute('aria-pressed', chip.getAttribute('data-venue') === venue ? 'true' : 'false');
+  });
+  renderPrice(document.getElementById('groupSize').value);
+  if (fromUser) safeTrack('Enquiry: Venue Selected', { venue: venue });
+}
+
 function renderPrice(size) {
   var empty = document.getElementById('priceEmpty');
   var filled = document.getElementById('priceFilled');
+  var onQuote = !!VENUES[venue];
+  document.getElementById('priceQuote').hidden = !onQuote;
+  document.getElementById('priceFold').hidden = onQuote;
+  if (onQuote) {
+    empty.hidden = true;
+    filled.hidden = true;
+    setBilingual(document.getElementById('quoteVenue'), VENUES[venue][0], VENUES[venue][1]);
+    return;
+  }
   if (!size) {
     empty.hidden = false;
     filled.hidden = true;
@@ -832,6 +873,8 @@ function validateForm() {
   // Toutes les ecoutes du module sont deleguees sur le formulaire : les
   // pastilles peuvent etre reconstruites ou deplacees sans perdre le tracking.
   form.addEventListener('click', function (e) {
+    var place = e.target.closest ? e.target.closest('[data-venue]') : null;
+    if (place) { markStarted(place.id); selectVenue(place.getAttribute('data-venue'), true); return; }
     var chip = e.target.closest ? e.target.closest('.size-chip') : null;
     // markStarted() est appele ici en plus de focusin : Safari, y compris sur
     // iPhone, ne donne pas le focus a un <button> au tap, donc un visiteur dont
@@ -866,6 +909,10 @@ function validateForm() {
       }
     });
   }
+
+  // ?venue=rooftop ou ?venue=boat : liens de la page groupe.
+  var venueFromUrl = /[?&]venue=([a-z]+)/i.exec(window.location.search);
+  if (venueFromUrl) selectVenue(venueFromUrl[1], false);
 
   // Deflexion vers le calendrier. A mesurer : envoyer les couples vers la page
   // couple fait BAISSER le nombre de demandes ici, ce qui ressemble a une
@@ -976,7 +1023,8 @@ function validateForm() {
       enquiryType:   enquiryType,
       groupSize:     groupSize,
       preferredDate: document.getElementById('preferredDate').value,
-      message:       trimmed('message'),
+      // Le lieu part en tete du message : le serveur garde ses cles inchangees.
+      message:       (VENUES[venue] ? '[Lieu souhaité : ' + VENUES[venue][1].toLowerCase() + ', sur devis]\n\n' : '') + trimmed('message'),
       heardFrom:     document.getElementById('heardFrom').value,
       landingPage:   sessionValue('wc_landing'),
       referrer:      sessionValue('wc_ref')
@@ -1005,6 +1053,10 @@ function validateForm() {
           n >= LARGE_ROOM_FROM
             ? amountFr(total) + ' avant 18 h, ' + amountFr(total + LARGE_ROOM_EVENING) + ' dès 18 h'
             : amountFr(total) + ' au total');
+      }
+      if (VENUES[venue]) {
+        setBilingual(document.getElementById('recapPrice'),
+          VENUES[venue][0] + ', on quote', VENUES[venue][1] + ', sur devis');
       }
       var pair = motifLabel(enquiryType);
       if (pair) setBilingual(document.getElementById('recapType'), pair[0], pair[1]);

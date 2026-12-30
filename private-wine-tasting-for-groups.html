@@ -72,6 +72,77 @@
       "description": "Total price for 3 to 12 guests: EUR 200 to reserve the cellar plus EUR 95 per guest. From 9 guests, EUR 320 is added when the tasting starts at 6pm or later.",
       "url": "https://winecheese.paris/private-wine-tasting-for-groups.html"
     }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://winecheese.paris/private-wine-tasting-for-groups.html#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much is it for our group?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "€200 to reserve the cellar, plus €95 per guest. That is €580 for four, €770 for six and €960 for eight, wines, cheeses, bread and water included. From nine guests we move to the larger room: the price follows the same line before 6pm, and €320 is added when the tasting starts at 6pm or later. That is €1,340 for twelve in the daytime and €1,660 in the evening."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it really private?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The room is reserved for your group for the full two hours, and nobody is added to your table."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where does it take place?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In a partner wine cellar in Montmartre, usually Cave Les Piqueurs, at the foot of the hill. The exact address is confirmed when you book. At Les Piqueurs the cellar is about twenty steps down, with no lift and no step-free route, so tell me if stairs are a problem for anyone. A rooftop or a boat can be arranged on request, with its own quote."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you host in French?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, in English or in French, never both at once. Tell me which one your group prefers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it enough food to count as dinner?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For most people, yes. Cheese, bread and nuts across two hours is a real meal. Tell me if you plan to eat before or after, and I adapt the quantities."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What about allergies, pregnancy or guests who do not drink?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tell me when you write, so the tasting can be adapted. Vegetarians are fine as things stand. Every guest must be 18 or over."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do we book?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Send me your date, your number and the occasion through the form. I reply personally with a written quote, and your date is confirmed once the quote is accepted and paid. Nothing is charged before that."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if our plans change?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cancel more than 48 hours before the start time and you are refunded in full. Within 48 hours, part of the price is kept because the wine and the cheese have already been bought. That amount is stated in your quote."
+        }
+      }
+    ]
   }
 ]
 </script>
@@ -214,6 +285,15 @@
 .grp-table td:not(:first-child) { font-family:var(--ff-display); font-size:var(--text-xl); color:var(--gold); }
 .grp-included { grid-column:1 / -1; padding-top:var(--space-md); border-top:1px solid rgba(201,169,110,0.22); }
 
+/* ─── ROOFTOP ET BATEAU (sur devis) ─────────────────────────── */
+.grp-venues-intro { max-width:560px; margin-top:var(--space-sm); font-size:var(--text-md); line-height:var(--leading-loose); color:var(--slate); }
+.grp-venues { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-group); margin-top:var(--space-block); }
+.grp-venue { display:flex; flex-direction:column; align-items:flex-start; background:var(--light-gold); border-radius:var(--radius-lg); overflow:hidden; }
+.grp-venue-photo { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; }
+.grp-venue-body { display:flex; flex-direction:column; align-items:flex-start; flex:1; padding:var(--space-lg); }
+.grp-venue-body .priv-gesture-t { flex:1; }
+.grp-venue-price { margin-top:var(--space-sm); font-family:var(--ff-display); font-size:var(--text-xl); font-weight:var(--weight-semibold); color:var(--wine); }
+
 /* ─── DEMANDE ───────────────────────────────────────────────── */
 .grp-ask { text-align:center; }
 .grp-ask p { font-size:var(--text-md); line-height:var(--leading-loose); color:var(--slate); margin-bottom:var(--space-lg); }
@@ -223,6 +303,7 @@
 /* ─── RESPONSIVE ────────────────────────────────────────────── */
 @media (max-width:900px) {
   .grp-occasions { grid-template-columns:1fr; gap:var(--space-xl); }
+  .grp-venues { grid-template-columns:1fr; gap:var(--space-lg); }
   .priv-gestures { grid-template-columns:1fr; gap:var(--space-2xl); }
   .priv-numeral { font-size:88px; margin-top:-6px; }
   .priv-details { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -412,7 +493,7 @@ plausible.init()
       <h2 class="priv-price-h2">
         <span class="grp-formula" data-en="&amp;euro;200 for the cellar, plus &amp;euro;95 per guest" data-fr="200 € de privatisation, plus 95 € par convive">&euro;200 for the cellar, plus &euro;95 per guest</span>
       </h2>
-      <p class="priv-price-note" data-en="From nine guests we move to the larger room. It adds €320 when the tasting starts at 6pm or later, and nothing before. More than twelve? Write to me." data-fr="À partir de neuf convives, nous passons dans la grande salle. Elle ajoute 320 € quand la dégustation commence à 18 h ou après, et rien avant. Plus de douze ? Écrivez-moi.">From nine guests we move to the larger room. It adds €320 when the tasting starts at 6pm or later, and nothing before. More than twelve? Write to me.</p>
+      <p class="priv-price-note" data-en="From nine guests we move to the larger room. It adds €320 when the tasting starts at 6pm or later, and nothing before. More than twelve? Write to me. These prices are for the cellar." data-fr="À partir de neuf convives, nous passons dans la grande salle. Elle ajoute 320 € quand la dégustation commence à 18 h ou après, et rien avant. Plus de douze ? Écrivez-moi. Ces prix valent pour la cave.">From nine guests we move to the larger room. It adds €320 when the tasting starts at 6pm or later, and nothing before. More than twelve? Write to me. These prices are for the cellar.</p>
       <p class="page-hero-cta"><a class="priv-hero-cta" href="contact.html#contactFormWrap" data-book="private" data-en="Request a quote" data-fr="Demander un devis">Request a quote</a></p>
     </div>
     <table class="grp-table">
@@ -446,7 +527,34 @@ plausible.init()
   </div>
 </div>
 
-<!-- 7. L'HOTE -->
+<!-- 7. ROOFTOP ET BATEAU : sur demande, jamais de prix affiche (Thomas, 30 decembre 2026).
+     Photo : <img class="grp-venue-photo" ...> en premier enfant de .grp-venue. -->
+<section class="priv-sec" id="venues">
+  <div class="rail-wide fade-in">
+    <h2 class="priv-h2" data-en="Somewhere other than the cellar?" data-fr="Ailleurs qu&#x27;en cave ?">Somewhere other than the cellar?</h2>
+    <p class="grp-venues-intro" data-en="The same tasting, on a rooftop or on a boat. These venues are arranged case by case, depending on your date and your number. Tell me both and I come back to you with a venue and a price." data-fr="La même dégustation, sur un rooftop ou sur un bateau. Ces lieux se réservent au cas par cas, selon votre date et votre nombre. Donnez-moi les deux, je reviens vers vous avec un lieu et un prix.">The same tasting, on a rooftop or on a boat. These venues are arranged case by case, depending on your date and your number. Tell me both and I come back to you with a venue and a price.</p>
+    <div class="grp-venues">
+      <div class="grp-venue">
+        <div class="grp-venue-body">
+          <h3 class="priv-gesture-k" data-en="On a rooftop" data-fr="Sur un rooftop">On a rooftop</h3>
+          <p class="priv-gesture-t" data-en="Your group around one table, in the open air, above the streets of Paris." data-fr="Votre groupe autour d&#x27;une table, en plein air, au-dessus des rues de Paris.">Your group around one table, in the open air, above the streets of Paris.</p>
+          <p class="grp-venue-price" data-en="On quote" data-fr="Sur devis">On quote</p>
+          <a class="grp-link" href="contact.html?venue=rooftop#contactFormWrap" data-enquiry data-en="Ask for a rooftop" data-fr="Demander un rooftop">Ask for a rooftop</a>
+        </div>
+      </div>
+      <div class="grp-venue">
+        <div class="grp-venue-body">
+          <h3 class="priv-gesture-k" data-en="On a boat" data-fr="Sur un bateau">On a boat</h3>
+          <p class="priv-gesture-t" data-en="Your group on board, on the Seine, with the wines and the cheeses." data-fr="Votre groupe à bord, sur la Seine, avec les vins et les fromages.">Your group on board, on the Seine, with the wines and the cheeses.</p>
+          <p class="grp-venue-price" data-en="On quote" data-fr="Sur devis">On quote</p>
+          <a class="grp-link" href="contact.html?venue=boat#contactFormWrap" data-enquiry data-en="Ask for a boat" data-fr="Demander un bateau">Ask for a boat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. L'HOTE -->
 <section class="priv-sec priv-sec--host">
   <h2 class="sr-only" data-en="Your host" data-fr="Votre hôte">Your host</h2>
   <div class="priv-host-grid fade-in">
@@ -460,7 +568,7 @@ plausible.init()
   </div>
 </section>
 
-<!-- 8. FAQ -->
+<!-- 9. FAQ -->
 <section class="priv-sec priv-sec--flush-top" id="faq">
   <div class="rail-wide fade-in">
     <h2 class="priv-h2-sm" data-en="Questions groups ask" data-fr="Les questions des groupes">Questions groups ask</h2>
@@ -484,7 +592,7 @@ plausible.init()
           <span data-en="Where does it take place?" data-fr="Où cela se passe-t-il ?">Where does it take place?</span>
           <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p data-en="In a partner wine cellar in Montmartre, usually Cave Les Piqueurs, at the foot of the hill. The exact address is confirmed when you book. At Les Piqueurs the cellar is about twenty steps down, with no lift and no step-free route, so tell me if stairs are a problem for anyone." data-fr="Dans une cave partenaire de Montmartre, le plus souvent la Cave Les Piqueurs, au pied de la butte. L&#x27;adresse exacte est confirmée à la réservation. Aux Piqueurs, la cave est une vingtaine de marches plus bas, sans ascenseur ni accès de plain-pied : dites-moi si les escaliers posent problème à quelqu&#x27;un.">In a partner wine cellar in Montmartre, usually Cave Les Piqueurs, at the foot of the hill. The exact address is confirmed when you book. At Les Piqueurs the cellar is about twenty steps down, with no lift and no step-free route, so tell me if stairs are a problem for anyone.</p></div></div>
+        <div class="faq-answer"><div class="faq-answer-inner"><p data-en="In a partner wine cellar in Montmartre, usually Cave Les Piqueurs, at the foot of the hill. The exact address is confirmed when you book. At Les Piqueurs the cellar is about twenty steps down, with no lift and no step-free route, so tell me if stairs are a problem for anyone. A rooftop or a boat can be arranged on request, with its own quote." data-fr="Dans une cave partenaire de Montmartre, le plus souvent la Cave Les Piqueurs, au pied de la butte. L&#x27;adresse exacte est confirmée à la réservation. Aux Piqueurs, la cave est une vingtaine de marches plus bas, sans ascenseur ni accès de plain-pied : dites-moi si les escaliers posent problème à quelqu&#x27;un. Un rooftop ou un bateau peut s&#x27;organiser sur demande, avec son propre devis.">In a partner wine cellar in Montmartre, usually Cave Les Piqueurs, at the foot of the hill. The exact address is confirmed when you book. At Les Piqueurs the cellar is about twenty steps down, with no lift and no step-free route, so tell me if stairs are a problem for anyone. A rooftop or a boat can be arranged on request, with its own quote.</p></div></div>
       </div>
       <div class="faq-item" role="listitem">
         <button class="faq-question" aria-expanded="false">
@@ -525,7 +633,7 @@ plausible.init()
   </div>
 </section>
 
-<!-- 9. LA DEMANDE -->
+<!-- 10. LA DEMANDE -->
 <section class="priv-sec priv-sec--flush-top" id="request">
   <div class="rail-mid grp-ask fade-in">
     <h2 class="priv-h2-sm" data-en="Tell me about your group" data-fr="Parlez-moi de votre groupe">Tell me about your group</h2>
@@ -548,7 +656,7 @@ plausible.init()
           <a href="https://instagram.com/winecheeseparis" class="social-link" aria-label="Instagram" rel="noopener noreferrer"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
         </div>
       </div>
-      <div><p class="footer-col-title" data-en="Tastings" data-fr="Dégustations">Tastings</p><ul class="footer-links"><li><a href="private-wine-tasting-for-two.html" data-en="Private Tasting for Two" data-fr="Dégustation privée pour deux">Private Tasting for Two</a></li><li><a href="private-wine-tasting-for-groups.html" data-en="Private Tasting for Groups" data-fr="Dégustation privée de groupe">Private Tasting for Groups</a></li></ul></div>
+      <div><p class="footer-col-title" data-en="Tastings" data-fr="Dégustations">Tastings</p><ul class="footer-links"><li><a href="private-wine-tasting-for-two.html" data-en="Private Tasting for Two" data-fr="Dégustation privée pour deux">Private Tasting for Two</a></li><li><a href="private-wine-tasting-for-groups.html" data-en="Private Tasting for Groups" data-fr="Dégustation privée de groupe">Private Tasting for Groups</a></li><li><a href="corporate-wine-tasting-paris.html" data-en="Corporate Tastings" data-fr="Dégustations d'entreprise">Corporate Tastings</a></li></ul></div>
       <div><p class="footer-col-title" data-en="Information" data-fr="Informations">Information</p><ul class="footer-links"><li><a href="about.html" data-en="About Thomas" data-fr="À propos de Thomas">About Thomas</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div><p class="footer-col-title">Contact</p><ul class="footer-links"><li><a href="mailto:hello@winecheese.paris">hello@winecheese.paris</a></li></ul></div>
     </div>
