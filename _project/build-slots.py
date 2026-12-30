@@ -49,11 +49,10 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 
 CHAIN_NOTE = (
-    '<p class="priv-slots-chain-note">Each Saturday and Sunday below is a pair: one run of five '
-    'bottles, opened Saturday and kept under vacuum overnight rather than resealed with a cork. '
-    'Book either day of a pair for the same five wines, the same five pairings, the same €390. '
-    "Sunday's pour is not a leftover, it is the same wine a day further into the air, and that is "
-    'usually the more interesting glass, not the lesser one.</p>'
+    '<p class="priv-slots-chain-note">Dates open in pairs of consecutive days, with the same five wines '
+    'and the same five pairings on both days, at the same €390. On the second day, bottles may have been '
+    'opened the day before and kept under vacuum overnight. If you would rather have them opened the same '
+    'day, book the first day of a pair, or ask me.</p>'
 )
 
 EMPTY_BLOCK = (
