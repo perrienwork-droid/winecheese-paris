@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wine & Cheese Paris, Private Wine & Cheese Tastings in Montmartre</title>
-<meta name="description" content="Private wine & cheese tastings in Montmartre, hosted in English by a WSET-certified Parisian. Groups of 2 to 12 from €120 per person, or €390 in total for two.">
+<meta name="description" content="Private wine & cheese tastings in Montmartre, hosted in English by a WSET-certified Parisian. €200 for the cellar plus €95 per guest, or €390 in total for two.">
 <link rel="canonical" href="https://winecheese.paris/">
 <meta property="og:title" content="Wine & Cheese Paris">
 <meta property="og:description" content="Authentic wine & cheese experiences in Montmartre with a certified local guide.">
@@ -267,17 +267,19 @@
 }
 .tour-desc { font-size:var(--text-sm); line-height:var(--leading-loose); color:var(--slate); flex:1; margin-bottom:var(--space-sm); }
 .tour-meta {
-  display:flex; align-items:center; gap:var(--space-xs);
+  display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-xs);
   padding-top:var(--space-xs); border-top:1px solid rgba(114,47,55,0.08);
   margin-bottom:var(--space-sm);
 }
 .tour-meta-item {
   display:flex; align-items:center; gap:6px;
+  white-space:nowrap;
   font-size:var(--text-sm); font-weight:var(--weight-medium); color:var(--slate);
 }
 .tour-meta-item svg { color:var(--gold-text); flex-shrink:0; }
 .tour-price {
   display:flex; flex-direction:column; align-items:flex-end;
+  white-space:nowrap;
   margin-left:auto;
 }
 .price-from {
@@ -612,12 +614,12 @@ plausible.init()
       <!-- Card: Private Tasting -->
       <article class="tour-card" aria-label="Private Wine & Cheese Tasting">
         <div class="tour-card-image">
-          <img src="images/table-toit-montmartre.webp" alt="Long table set with white wine, cheese boards and candles on a rooftop terrace, Sacré-Cœur in the background at sunset" loading="lazy">
+          <img src="images/cave-table-groupe.webp" alt="White wine poured at a candlelit wooden table in a stone cellar, with cheeses, bread and walnuts" loading="lazy">
           <span class="tour-tag" id="tag3">Private</span>
         </div>
         <div class="tour-card-body">
           <h3 class="tour-name" id="tourName3">Private Tasting</h3>
-          <p class="tour-desc" id="tourDesc3">A fully private wine and cheese tasting in Montmartre, in an intimate wine cellar or on a rooftop with a view. Tailored to your occasion: celebrations, proposals, corporate events, or a memorable Parisian evening.</p>
+          <p class="tour-desc" id="tourDesc3">A fully private wine and cheese tasting in Montmartre, in an intimate wine cellar, or on a rooftop or a boat on request. Tailored to your occasion: celebrations, proposals, corporate events, or a memorable Parisian evening.</p>
           <div class="tour-meta">
             <div class="tour-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
@@ -627,7 +629,7 @@ plausible.init()
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               <span id="tourGroup3">2–12 pers.</span>
             </div>
-            <div class="tour-price"><span class="price-from" id="pricePrefix3">From</span><span class="price-main"><span class="price-amount" id="tourPriceAmount3">€120</span><span class="price-per" id="pricePer3">/ person</span></span></div>
+            <div class="tour-price"><span class="price-from" id="pricePrefix3">In the cellar</span><span class="price-main"><span class="price-amount" id="tourPriceAmount3">€200 + €95</span><span class="price-per" id="pricePer3">/ guest</span></span></div>
           </div>
           <a href="private-wine-tasting-for-groups.html" class="btn-tour" id="tourCta3">See the tasting</a>
         </div>
@@ -926,12 +928,12 @@ const translations = {
   toursDesc: { en: 'From an intimate cellar tasting to a private sunset gathering: each experience is designed for curious food lovers, not passive tourists.', fr: 'De la dégustation intimiste en cave à la rencontre privée au coucher de soleil: chaque expérience est conçue pour les curieux du goût, pas les touristes passifs.' },
   tag3: { en: 'Private', fr: 'Privé' },
   tourName3: { en: 'Private Tasting', fr: 'Dégustation Privée' },
-  tourDesc3: { en: 'A fully private wine and cheese tasting in Montmartre, in an intimate wine cellar or on a rooftop with a view. Tailored to your occasion: celebrations, proposals, corporate events, or a memorable Parisian evening.', fr: 'Une dégustation vin et fromage entièrement privée à Montmartre, dans une cave intimiste ou sur un rooftop avec vue. Sur mesure selon votre occasion : célébrations, demandes en mariage, événements corporate, ou une soirée parisienne mémorable.' },
+  tourDesc3: { en: 'A fully private wine and cheese tasting in Montmartre, in an intimate wine cellar, or on a rooftop or a boat on request. Tailored to your occasion: celebrations, proposals, corporate events, or a memorable Parisian evening.', fr: 'Une dégustation vin et fromage entièrement privée à Montmartre, dans une cave intimiste, ou sur un rooftop ou un bateau sur demande. Sur mesure selon votre occasion : célébrations, demandes en mariage, événements corporate, ou une soirée parisienne mémorable.' },
   tourDur3: { en: '2h', fr: '2h' },
   tourGroup3: { en: '2–12 pers.', fr: '2–12 pers.' },
-  pricePrefix3: { en: 'From', fr: 'À partir de' },
-  tourPriceAmount3: { en: '€120', fr: '120 €' },
-  pricePer3: { en: '/ person', fr: '/ pers.' },
+  pricePrefix3: { en: 'In the cellar', fr: 'En cave' },
+  tourPriceAmount3: { en: '€200 + €95', fr: '200 € + 95 €' },
+  pricePer3: { en: '/ guest', fr: '/ convive' },
   tourCta3: { en: 'See the tasting', fr: 'Voir la dégustation' },
   expertiseEyebrow: { en: 'Your guide', fr: 'Votre guide' },
   expertiseBody: { en: 'I\'m Thomas, a Real Parisian, WSET Certified, and fanatically curious about the artisans who keep neighbourhood food culture alive. I designed these tastings after years of animating wine tastings for friends and corporate events, and carrying wine trips across Europe and the world.', fr: 'Je suis Thomas, un vrai Parisien, certifié WSET, et passionné par les artisans qui font vivre la culture culinaire de quartier. J\'ai conçu ces dégustations après des années à animer des dégustations pour des amis et des événements corporate.' },
